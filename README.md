@@ -34,6 +34,12 @@ flowchart TD
 
 ---
 
+## Knowledge Graph Showcase
+
+![NebulaMall Enterprise Ops Knowledge Graph Showcase](docs/images/knowledge_graph_showcase.png)
+
+---
+
 ## Key Engineering Highlights
 
 1. **Indexing & Retrieval Pipeline Optimization (7.9× Indexing Speedup + Rerank)**
@@ -62,7 +68,13 @@ flowchart TD
 | End-to-End Query Latency | 6.8s (incl. 2.88s thinking) | **5.1s** | **-25.0%** |
 | Time to First Token (TTFT) | 1.1s | 1.9s | +0.8s (remote rerank call) |
 
+![Stage 1 Indexing Speedup A/B Comparison](docs/images/stage1_indexing_ab.png)
+
+![Stage 1 Query Latency A/B Comparison](docs/images/stage1_query_ab.png)
+
 ### 2. Stage 3: 20-Question Automated Benchmark (`ENABLE_LLM_CACHE=false`, `CHUNK_TOP_K=2`)
+
+![Stage 3 Automated Benchmark Charts](docs/images/stage3_benchmark_charts.png)
 
 | Strategy | Overall Fact Recall | Simple Fact Recall | Complex Ops Recall | Out-of-Scope Refusal | Avg Latency (ms) | P95 Latency (ms) | Upstream RAG Calls | Heavy Mix Calls |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -99,7 +111,8 @@ nebula-ops-rag/
 │   └── eval_benchmark.py         # Automated ablation benchmark & report generator
 ├── docs/
 │   ├── eval_report.md            # Generated benchmark report
-│   └── eval_results.json         # Raw per-question evaluation traces
+│   ├── eval_results.json         # Raw per-question evaluation traces
+│   └── images/                   # Visual benchmarks & knowledge graph showcases
 ├── dev_log.md                    # Stage 0–3 development & troubleshooting log
 └── lightrag/                     # Underlying LightRAG retrieval & graph engine
 ```

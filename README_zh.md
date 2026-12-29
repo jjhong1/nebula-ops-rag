@@ -34,6 +34,12 @@ flowchart TD
 
 ---
 
+## 知识图谱效果展示
+
+![星云电商多文档运维知识图谱与一跳关系钻取](docs/images/knowledge_graph_showcase.png)
+
+---
+
 ## 核心工程改造亮点
 
 1. **建库与检索链路调优（7.9× 吞吐提升 + Rerank 精排）**
@@ -62,7 +68,13 @@ flowchart TD
 | 问答总响应耗时 | 6.8s（含 2.88s 思考） | **5.1s** | **-25.0%** |
 | 首字延迟（TTFT） | 1.1s | 1.9s | +0.8s（新增远端 Rerank 开销） |
 
+![Stage 1 文档建库提速 A/B 对比](docs/images/stage1_indexing_ab.png)
+
+![Stage 1 问答延迟与思考开销 A/B 对比](docs/images/stage1_query_ab.png)
+
 ### 2. Stage 3：20 题自动化基准对比（`ENABLE_LLM_CACHE=false`，`CHUNK_TOP_K=2`）
+
+![Stage 3 自动化评测三维度对比图](docs/images/stage3_benchmark_charts.png)
 
 | 评测方案 | 整体关键要点覆盖率 | 简单事实覆盖率 | 跨文档排障覆盖率 | 越界安全拒答率 | 平均耗时 (ms) | P95 耗时 (ms) | 底层 RAG 调用 | 重型 Mix 调用 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -99,7 +111,8 @@ nebula-ops-rag/
 │   └── eval_benchmark.py         # 自动化消融评测与 Markdown 报告生成脚本
 ├── docs/
 │   ├── eval_report.md            # 自动化评测报告
-│   └── eval_results.json         # 原始逐题评测记录
+│   ├── eval_results.json         # 原始逐题评测记录
+│   └── images/                   # 可视化评测图表与知识图谱展示
 ├── dev_log.md                    # Stage 0 ~ Stage 3 工程迭代与排错日志
 └── lightrag/                     # 底层 LightRAG 图谱与向量检索内核
 ```
